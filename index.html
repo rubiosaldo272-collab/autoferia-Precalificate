@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Solicitud de Financiamiento</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e6f0ff;
+        }
+
+        header {
+            background: #0056b3;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0056b3;
+        }
+
+        .form-image {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-image img {
+            max-width: 400px;
+            /* 🔧 CAMBIO: Antes era width: 100% */
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #0056b3;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #003366;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Solicitud de Financiamiento Vehicular</h1>
+    </header>
+
+    <div class="container">
+
+        <h2>Formulario de Solicitud</h2>
+
+        <div class="form-image">
+            <img src="img/principalimg.png" alt="Auto Import RD">
+        </div>
+
+        <form id="formularioPrincipal">
+
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Apellido</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Cédula</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Correo Electrónico</label>
+                <input type="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>A cuántos años desea financiar</label>
+                <input type="number" min="1" max="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Teléfono</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Marca del Vehículo</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Año del Vehículo</label>
+                <input type="number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo de Inicial</label>
+                <select required>
+                    <option value="">Seleccione una opción</option>
+                    <option>Inicial efectivo</option>
+                    <option>Inicial en cuenta</option>
+                    <option>No tengo inicial</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Monto del financiamiento</label>
+                <input type="number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nombre de referencia</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Apellido de referencia</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Parentesco</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Distribuidor asociado</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Código de distribuidor</label>
+                <input type="text" required>
+            </div>
+
+            <button type="button" onclick="abrirFormulario2()">
+                Validar solicitud
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        function abrirFormulario2() {
+
+            const formulario = document.getElementById("formularioPrincipal");
+
+            if (formulario.checkValidity()) {
+
+                window.location.href = "elijevia.html";
+
+            } else {
+
+                formulario.reportValidity();
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

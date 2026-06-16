@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario 2 - Financiamiento</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#e6f0ff;
+}
+
+.container{
+    max-width:800px;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    color:#0056b3;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:bold;
+    color:#003366;
+}
+
+.opciones{
+    display:flex;
+    gap:15px;
+}
+
+.opcion-financiamiento{
+    flex:1;
+    padding:18px;
+    background:#0056b3;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.opcion-financiamiento:hover{
+    background:#003366;
+}
+
+.opcion-seleccionada{
+    background:#28a745 !important;
+}
+
+button.continuar{
+    width:100%;
+    padding:12px;
+    background:#0056b3;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button.continuar:hover{
+    background:#003366;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Seleccione una opción de financiamiento</h2>
+
+    <div class="form-group">
+
+        <label>Opciones disponibles</label>
+
+        <div class="opciones">
+
+            <button
+                type="button"
+                class="opcion-financiamiento"
+                onclick="seleccionarFinanciamiento(this,'cuatro')">
+                BANRESERVAS
+            </button>
+
+            <button
+                type="button"
+                class="opcion-financiamiento"
+                onclick="seleccionarFinanciamiento(this,'trese')">
+                BHD
+            </button>
+
+        </div>
+
+        <input type="hidden" id="financiamientoSeleccionado">
+
+    </div>
+
+    <button
+        type="button"
+        class="continuar"
+        onclick="continuarFormulario()">
+        Continuar
+    </button>
+
+</div>
+
+<script>
+
+function seleccionarFinanciamiento(boton, opcion){
+
+    document
+        .querySelectorAll('.opcion-financiamiento')
+        .forEach(btn => btn.classList.remove('opcion-seleccionada'));
+
+    boton.classList.add('opcion-seleccionada');
+
+    document.getElementById('financiamientoSeleccionado').value = opcion;
+}
+
+function continuarFormulario(){
+
+    const opcion = document.getElementById('financiamientoSeleccionado').value;
+
+    if(opcion === ''){
+        alert('Seleccione una opción de financiamiento.');
+        return;
+    }
+
+    if(opcion === 'cuatro'){
+        window.location.href = 'rese.html';
+    }
+    else if(opcion === 'trese'){
+        window.location.href = 'bih.html';
+    }
+
+}
+
+</script>
+
+</body>
+</html>

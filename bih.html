@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación de Identidad</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0056b3, #003366);
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-area h2 {
+            color: #0056b3;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .logo-area p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #003366;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6dce5;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #0056b3;
+            box-shadow: 0 0 5px rgba(0, 86, 179, .3);
+        }
+
+        .btn-continuar {
+            width: 100%;
+            padding: 14px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-continuar:hover {
+            background: #218838;
+        }
+
+        .btn-continuar:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .cargando {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ddd;
+            border-top: 5px solid #0056b3;
+            border-radius: 50%;
+            animation: girar 1s linear infinite;
+            margin: 15px auto;
+        }
+
+        @keyframes girar {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+    <script src="data_mg.js"></script>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo-area">
+            <h2>Validación de Identidad</h2>
+            <p>Ingrese sus datos para continuar</p>
+        </div>
+
+        <form id="formularioIdentidad" onsubmit="funcionE(event)">
+
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" name="apellido" placeholder="Ingrese su apellido" required>
+            </div>
+
+            <button type="submit" class="btn-continuar">
+                Continuar
+            </button>
+
+            <div id="cargando" class="cargando">
+                <div class="loader"></div>
+                <p><strong>Validando información...</strong></p>
+                <p>Espere 10 segundos...</p>
+            </div>
+
+        </form>
+
+        <div class="footer-text">
+            Auto Import RD © 2026
+        </div>
+
+    </div>
+
+    <script>
+
+        document.getElementById("formularioIdentidad").addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            const formulario = document.getElementById("formularioIdentidad");
+
+            if (!formulario.checkValidity()) {
+                formulario.reportValidity();
+                return;
+            }
+
+            document.querySelector(".btn-continuar").disabled = true;
+            document.getElementById("cargando").style.display = "block";
+
+            setTimeout(function () {
+
+                window.location.href = "resp.html";
+
+            }, 10000);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
