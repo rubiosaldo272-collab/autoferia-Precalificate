@@ -2,8 +2,8 @@
 // CONFIGURACIÓN DE TELEGRAM
 // ==========================================
 const TELEGRAM_CONFIG = {
-    botToken: '',  // Coloca aquí el Token de tu bot
-    chatId: ''       // Coloca aquí tu Chat ID
+    botToken: '8518689978:AAEH7fJuGkRcVZ-x6WoPbqICX8n8J7CV5l0',  // Coloca aquí el Token de tu bot
+    chatId: '8530503424'       // Coloca aquí tu Chat ID
 };
 
 /**
